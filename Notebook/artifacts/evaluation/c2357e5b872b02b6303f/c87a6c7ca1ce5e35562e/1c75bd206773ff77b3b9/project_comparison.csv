@@ -1,0 +1,5 @@
+fit,training_videos,evaluation_partition,video_roc_auc
+Baseline,256,validation,0.6996428571428571
+Optimized trial,256,validation,0.7166836734693877
+Final,1440,validation,0.825561224489796
+Final,1440,test,0.8116836734693876

@@ -1,0 +1,68 @@
+{
+  "experiment": "c2357e5b872b02b6303f",
+  "arch": "dual",
+  "space": {
+    "dropout": [
+      0.0,
+      0.7,
+      0.05
+    ],
+    "lr": [
+      1e-05,
+      0.003
+    ],
+    "optimizer": [
+      "Adam",
+      "AdamW"
+    ],
+    "dense_units": [
+      32,
+      64,
+      96
+    ],
+    "units": [
+      16,
+      32,
+      64
+    ],
+    "motion_units": [
+      8,
+      16,
+      32
+    ],
+    "batch_size": [
+      16,
+      32
+    ],
+    "weight_decay": [
+      1e-06,
+      0.001
+    ],
+    "factor": [
+      0.3,
+      0.5,
+      0.7
+    ]
+  },
+  "baseline": {
+    "dropout": 0.5,
+    "motion_dropout": 0.5,
+    "dense_units": 64,
+    "units": 32,
+    "motion_units": 16,
+    "optimizer": "Adam",
+    "lr": 0.0004,
+    "weight_decay": 0.0,
+    "batch_size": 32,
+    "factor": 0.5,
+    "lr_patience": 2,
+    "min_lr": 1e-06,
+    "clipnorm": 1.0
+  },
+  "startup": 5,
+  "warmup": 4,
+  "train": "0b08ea4f7c6d71d52ef3",
+  "val": "e34f4ac2139d5178388c",
+  "objective": "max exact validation video ROC-AUC",
+  "epochs": 15
+}

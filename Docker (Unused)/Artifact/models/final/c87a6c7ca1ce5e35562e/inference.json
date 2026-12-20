@@ -1,0 +1,33 @@
+{
+  "model": "models/final/c87a6c7ca1ce5e35562e/classifier.keras",
+  "detector": "models/yolo_tf/10dc8eb3123f5c0b44bc/saved_model",
+  "preprocessing": {
+    "sampling": {
+      "frames": 8,
+      "clips": 2,
+      "size": 128,
+      "sampling": "uniform",
+      "stride": 1
+    },
+    "face": {
+      "size": 640,
+      "batch": 4,
+      "confidence": 0.8,
+      "nms_iou": 0.5,
+      "max_faces": 300,
+      "expansion": 0.25,
+      "smooth_previous": 0.15,
+      "max_gap": 1,
+      "max_gap_seconds": 3.0,
+      "scene_change": 0.22,
+      "min_iou": 0.12,
+      "max_center_shift": 0.65,
+      "min_size_ratio": 0.5
+    }
+  },
+  "threshold": 0.6884953379631042,
+  "class_names": [
+    "authentic",
+    "fake"
+  ]
+}

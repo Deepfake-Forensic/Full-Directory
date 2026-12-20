@@ -1,0 +1,15 @@
+{
+  "dropout": 0.5,
+  "motion_dropout": 0.25,
+  "dense_units": 96,
+  "units": 32,
+  "motion_units": 16,
+  "optimizer": "Adam",
+  "lr": 0.0005991265727391796,
+  "weight_decay": 0.0,
+  "batch_size": 32,
+  "factor": 0.5,
+  "lr_patience": 2,
+  "min_lr": 1e-06,
+  "clipnorm": 1.0
+}

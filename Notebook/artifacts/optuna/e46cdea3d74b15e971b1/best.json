@@ -1,0 +1,19 @@
+{
+  "trial": 25,
+  "validation_auc": 0.7166836734693877,
+  "hp": {
+    "dropout": 0.25,
+    "motion_dropout": 0.2,
+    "dense_units": 32,
+    "units": 32,
+    "motion_units": 16,
+    "optimizer": "Adam",
+    "lr": 0.0006922824649069281,
+    "weight_decay": 0.0,
+    "batch_size": 32,
+    "factor": 0.5,
+    "lr_patience": 2,
+    "min_lr": 1e-06,
+    "clipnorm": 1.0
+  }
+}

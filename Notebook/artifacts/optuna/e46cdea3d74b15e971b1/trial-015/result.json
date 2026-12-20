@@ -1,0 +1,9 @@
+{
+  "arch": "dual",
+  "best": "epoch-010.keras",
+  "latest": "epoch-015.keras",
+  "best_epoch": 10,
+  "seconds": 45.48588736199963,
+  "head_params": 172611,
+  "roc_auc": 0.7057142857142857
+}
