@@ -27,7 +27,7 @@ export function VideoCell({ item, onToggle }: { item: VideoQueueItem; onToggle: 
         ) : (
           <Film className="h-4 w-4 text-ink-faint" aria-hidden="true" />
         )}
-        <span className="absolute inset-0 flex items-center justify-center bg-ink/0 transition-colors group-hover:bg-ink/40">
+        <span className="absolute inset-0 flex items-center justify-center bg-transparent transition-colors group-hover:bg-bench/70">
           <Play
             className="h-3.5 w-3.5 text-white opacity-0 transition-opacity group-hover:opacity-100"
             aria-hidden="true"

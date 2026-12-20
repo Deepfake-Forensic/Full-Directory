@@ -14,7 +14,7 @@ function VideoPreview({ item }: { item: VideoQueueItem }) {
 
   return (
     <div>
-      <div className="overflow-hidden rounded border border-rule bg-ink">
+      <div className="overflow-hidden rounded border border-rule bg-bench">
         <video
           src={item.objectUrl}
           controls

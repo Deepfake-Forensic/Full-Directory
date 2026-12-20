@@ -1,23 +1,23 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Newsreader", Georgia, "Times New Roman", serif;
-  --font-sans: "Instrument Sans", system-ui, -apple-system, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-sans: Calibri, Carlito, "Segoe UI", sans-serif;
+  --font-display: var(--font-sans);
+  --font-mono: Consolas, ui-monospace, monospace;
 
-  --color-panel: #ffffff;
-  --color-ink: #12232e;
-  --color-marker: #1f8a8a;
-  --color-bench: color-mix(in srgb, var(--color-marker) 4%, var(--color-panel));
-  --color-ink-soft: color-mix(in srgb, var(--color-ink) 83%, var(--color-panel));
-  --color-ink-faint: color-mix(in srgb, var(--color-ink) 72%, var(--color-panel));
-  --color-rule: color-mix(in srgb, var(--color-marker) 22%, var(--color-panel));
-  --color-rule-strong: color-mix(in srgb, var(--color-ink) 44%, var(--color-panel));
-  --color-marker-deep: color-mix(in srgb, var(--color-marker) 75%, var(--color-ink));
-  --color-authentic: var(--color-marker-deep);
-  --color-flagged: var(--color-ink);
-  --color-flagged-deep: color-mix(in srgb, var(--color-ink) 85%, var(--color-marker));
-  --color-uncertain: var(--color-ink-soft);
+  --color-bench: #0b171f;
+  --color-panel: #12232e;
+  --color-ink: #f2f7f8;
+  --color-ink-soft: #c0ced4;
+  --color-ink-faint: #9baeb7;
+  --color-rule: #344951;
+  --color-rule-strong: #667f89;
+  --color-marker: #64d7ce;
+  --color-marker-hover: #93e9df;
+  --color-authentic: #88dfb4;
+  --color-flagged: #ffa398;
+  --color-flagged-deep: #ffc0b8;
+  --color-uncertain: #f2c675;
 
   --animate-scan-once: scan 2.6s cubic-bezier(0.65, 0, 0.35, 1) 0.3s 1;
   --animate-scan-loop: scan 1.4s linear infinite;
@@ -33,6 +33,8 @@
 }
 
 html {
+  color-scheme: dark;
+  accent-color: var(--color-marker);
   scroll-behavior: smooth;
   background-color: var(--color-bench);
   color: var(--color-ink);
@@ -49,10 +51,11 @@ h1,
 h2,
 h3 {
   font-family: var(--font-display);
+  font-weight: 700;
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-ink);
+  outline: 2px solid var(--color-marker);
   outline-offset: 2px;
 }
 
@@ -77,7 +80,7 @@ dialog.drawer {
 }
 
 dialog.drawer::backdrop {
-  background: color-mix(in srgb, var(--color-ink) 40%, transparent);
+  background: rgb(4 11 16 / 75%);
 }
 
 dialog.drawer[open] {

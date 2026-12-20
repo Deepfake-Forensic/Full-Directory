@@ -12,9 +12,9 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 const VARIANTS: Record<Variant, string> = {
-  primary: 'bg-marker-deep text-white hover:bg-ink',
+  primary: 'bg-marker text-bench hover:bg-marker-hover',
   secondary: 'border border-rule-strong bg-panel text-ink hover:bg-bench',
-  danger: 'bg-flagged text-white hover:bg-flagged-deep',
+  danger: 'bg-flagged text-bench hover:bg-flagged-deep',
 };
 
 const SIZES: Record<Size, string> = {
@@ -35,7 +35,7 @@ export function Button({
     <button
       type="button"
       className={cn(
-        'inline-flex shrink-0 cursor-pointer items-center justify-center whitespace-nowrap rounded font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-45',
+        'inline-flex shrink-0 cursor-pointer items-center justify-center whitespace-nowrap rounded font-bold transition-colors disabled:cursor-not-allowed disabled:opacity-45',
         VARIANTS[variant],
         SIZES[size],
         className

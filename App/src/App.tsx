@@ -106,9 +106,8 @@ export default function App() {
       </main>
 
       <footer className="border-t border-rule">
-        <div className="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-3 px-6 py-6 text-xs text-ink-soft">
-          <span>DeepTrace</span>
-          <span>Videos stay in your browser until you send them to your API.</span>
+        <div className="mx-auto max-w-4xl px-6 py-6 text-xs font-bold text-ink-soft">
+          DeepTrace
         </div>
       </footer>
 
