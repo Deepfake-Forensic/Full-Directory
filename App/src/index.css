@@ -5,19 +5,19 @@
   --font-sans: "Instrument Sans", system-ui, -apple-system, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
 
-  --color-bench: #edefee;
-  --color-panel: #f8f9f8;
-  --color-ink: #1a2427;
-  --color-ink-soft: #475357;
-  --color-ink-faint: #5c686c;
-  --color-rule: #cdd3d1;
-  --color-rule-strong: #aeb8b5;
-  --color-marker: #f4c20d;
-  --color-marker-deep: #dcae00;
-  --color-authentic: #1f6b4f;
-  --color-flagged: #b3341e;
-  --color-flagged-deep: #962a18;
-  --color-uncertain: #8a6100;
+  --color-panel: #ffffff;
+  --color-ink: #12232e;
+  --color-marker: #1f8a8a;
+  --color-bench: color-mix(in srgb, var(--color-marker) 4%, var(--color-panel));
+  --color-ink-soft: color-mix(in srgb, var(--color-ink) 83%, var(--color-panel));
+  --color-ink-faint: color-mix(in srgb, var(--color-ink) 72%, var(--color-panel));
+  --color-rule: color-mix(in srgb, var(--color-marker) 22%, var(--color-panel));
+  --color-rule-strong: color-mix(in srgb, var(--color-ink) 44%, var(--color-panel));
+  --color-marker-deep: color-mix(in srgb, var(--color-marker) 75%, var(--color-ink));
+  --color-authentic: var(--color-marker-deep);
+  --color-flagged: var(--color-ink);
+  --color-flagged-deep: color-mix(in srgb, var(--color-ink) 85%, var(--color-marker));
+  --color-uncertain: var(--color-ink-soft);
 
   --animate-scan-once: scan 2.6s cubic-bezier(0.65, 0, 0.35, 1) 0.3s 1;
   --animate-scan-loop: scan 1.4s linear infinite;
@@ -77,7 +77,7 @@ dialog.drawer {
 }
 
 dialog.drawer::backdrop {
-  background: rgb(26 36 39 / 0.4);
+  background: color-mix(in srgb, var(--color-ink) 40%, transparent);
 }
 
 dialog.drawer[open] {

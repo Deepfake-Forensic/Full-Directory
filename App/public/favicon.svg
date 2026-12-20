@@ -1,5 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
-  <rect width="32" height="32" rx="4" fill="#f4c20d"/>
-  <path d="M7 11V7h4M21 7h4v4M25 21v4h-4M11 25H7v-4" stroke="#1a2427" stroke-width="2" stroke-linecap="square"/>
-  <path d="M9 16h3.5l1.8-4.5 3.4 8 1.8-3.5H23" stroke="#1a2427" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>DeepTrace</title>
+  <rect width="64" height="64" rx="14" fill="#12232e"/>
+  <!-- A D-shaped video frame with a play symbol cut through it. -->
+  <path fill="#fff" fill-rule="evenodd" d="M14 11h16a21 21 0 0 1 0 42H14Zm11 11v20l16-10Z"/>
+  <!-- One displaced scan line cuts across the frame and the play symbol. -->
+  <path fill="#12232e" d="M10 34h45v8H10z"/>
+  <path fill="#1f8a8a" d="M18 35h36l-3 6H18z"/>
 </svg>

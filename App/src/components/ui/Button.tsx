@@ -12,7 +12,7 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 const VARIANTS: Record<Variant, string> = {
-  primary: 'bg-marker text-ink hover:bg-marker-deep',
+  primary: 'bg-marker-deep text-white hover:bg-ink',
   secondary: 'border border-rule-strong bg-panel text-ink hover:bg-bench',
   danger: 'bg-flagged text-white hover:bg-flagged-deep',
 };
