@@ -52,12 +52,12 @@ export function SettingsForm({ config, onClose, onSave }: SettingsFormProps) {
 
   return (
     <form onSubmit={handleSubmit} className="flex h-full flex-col">
-      <div className="flex items-center justify-between border-b border-rule px-6 py-4">
+      <div className="flex items-center justify-between border-b border-rule px-6 py-5">
         <div>
-          <h2 id="api-settings-title" className="font-display text-xl font-semibold">
+          <h2 id="api-settings-title" className="font-display text-xl font-semibold tracking-tight">
             API settings
           </h2>
-          <p className="mt-0.5 text-xs text-ink-soft">Connect your detection endpoint</p>
+          <p className="mt-1 text-meta text-ink-soft">Connect your detection endpoint</p>
         </div>
         <IconButton label="Close API settings" icon={X} onClick={onClose} />
       </div>
@@ -84,14 +84,10 @@ export function SettingsForm({ config, onClose, onSave }: SettingsFormProps) {
         </div>
       </div>
 
-      <div className="flex items-center justify-between border-t border-rule bg-bench/60 px-6 py-4">
-        <button
-          type="button"
-          onClick={handleReset}
-          className="cursor-pointer text-xs font-medium text-ink-soft hover:text-ink"
-        >
+      <div className="flex items-center justify-between gap-3 border-t border-rule bg-bench/60 px-6 py-4">
+        <Button variant="ghost" size="sm" onClick={handleReset}>
           Reset defaults
-        </button>
+        </Button>
         <div className="flex items-center gap-2.5">
           <Button onClick={onClose}>Cancel</Button>
           <Button type="submit" variant="primary">

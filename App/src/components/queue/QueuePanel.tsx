@@ -1,10 +1,11 @@
 import { useState } from 'react';
+import { SearchX } from 'lucide-react';
 import { useQueueView } from '@/hooks/useQueueView';
 import { cn } from '@/lib/cn';
 import { exportResultsAsCsv, exportResultsAsJson } from '@/lib/export';
 import { totalBytes } from '@/lib/queue';
 import type { VideoQueueItem } from '@/types/detection';
-import { LinkButton } from '../ui/LinkButton';
+import { Button } from '../ui/Button';
 import { QueueFilters } from './QueueFilters';
 import { QueueFooter } from './QueueFooter';
 import { QueueRow } from './QueueRow';
@@ -49,7 +50,7 @@ export function QueuePanel({
   };
 
   return (
-    <section aria-label="Video queue" className="overflow-hidden rounded border border-rule bg-panel">
+    <section aria-label="Video queue" className="rounded-xl border border-rule bg-panel">
       <QueueToolbar
         itemCount={items.length}
         bytes={totalBytes(items)}
@@ -70,22 +71,23 @@ export function QueuePanel({
 
       <div
         className={cn(
-          'hidden grid-cols-1 gap-4 border-b border-rule px-5 py-2 text-xs font-medium text-ink-soft sm:grid',
+          'hidden grid-cols-1 gap-4 border-b border-rule bg-bench/40 px-5 py-2.5 text-meta font-medium text-ink-soft lg:grid',
           ROW_GRID
         )}
       >
         <span>Video</span>
         <span>Status</span>
-        <span className="text-right">Result</span>
+        <span>Result</span>
         <span className="text-right">Actions</span>
       </div>
 
       {view.visibleItems.length === 0 ? (
-        <div className="px-5 py-12 text-center text-sm text-ink-soft">
+        <div className="flex flex-col items-center gap-3 px-5 py-14 text-center text-sm text-ink-soft">
+          <SearchX className="h-7 w-7 text-ink-faint" aria-hidden="true" />
           <p>No videos match this filter.</p>
-          <LinkButton onClick={view.reset} className="mt-2 text-xs font-medium text-ink">
+          <Button size="sm" onClick={view.reset}>
             Clear filters
-          </LinkButton>
+          </Button>
         </div>
       ) : (
         view.visibleItems.map((item) => (

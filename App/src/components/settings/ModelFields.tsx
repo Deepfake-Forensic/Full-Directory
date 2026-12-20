@@ -9,17 +9,17 @@ const CODE_CLASS = 'font-mono text-ink';
 export function ModelFields({ draft, update }: { draft: ApiConfig; update: UpdateDraft }) {
   return (
     <fieldset>
-      <legend className="text-sm font-medium">Model parameters</legend>
+      <legend className="text-sm font-semibold">Model parameters</legend>
       <div className="mt-3 space-y-4">
         <div>
-          <label htmlFor="sampling-preset" className="block text-xs font-medium text-ink-soft">
+          <label htmlFor="sampling-preset" className="block text-meta font-medium text-ink-soft">
             Frame sampling
           </label>
           <select
             id="sampling-preset"
             value={draft.sampling}
             onChange={(event) => update('sampling', event.target.value as SamplingPreset)}
-            className={cn(INPUT_CLASS, 'mt-1.5 text-xs')}
+            className={cn(INPUT_CLASS, 'mt-1.5 text-meta')}
           >
             {SAMPLING_OPTIONS.map((option) => (
               <option key={option.value} value={option.value}>
@@ -30,7 +30,7 @@ export function ModelFields({ draft, update }: { draft: ApiConfig; update: Updat
         </div>
 
         <div>
-          <div className="flex items-center justify-between text-xs">
+          <div className="flex items-center justify-between text-meta">
             <label htmlFor="threshold" className="font-medium text-ink-soft">
               Classification threshold
             </label>
@@ -48,7 +48,7 @@ export function ModelFields({ draft, update }: { draft: ApiConfig; update: Updat
           />
         </div>
 
-        <label className="flex cursor-pointer items-start gap-2.5 text-xs text-ink-soft">
+        <label className="flex cursor-pointer items-start gap-2.5 text-meta text-ink-soft">
           <input
             type="checkbox"
             checked={draft.includeMetadataFields}

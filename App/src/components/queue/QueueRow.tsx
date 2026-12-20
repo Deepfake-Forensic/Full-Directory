@@ -25,21 +25,32 @@ export function QueueRow({
     <div className="border-b border-rule last:border-b-0">
       <div
         className={cn(
-          'grid grid-cols-1 items-center gap-4 px-5 py-4 transition-colors hover:bg-bench/50',
-          ROW_GRID
+          'grid grid-cols-2 items-center gap-x-4 gap-y-3 px-5 py-4 transition-colors lg:py-3.5',
+          ROW_GRID,
+          isExpanded
+            ? 'bg-raised/40 shadow-[inset_3px_0_0_var(--color-marker)]'
+            : 'hover:bg-raised/25'
         )}
       >
-        <VideoCell item={item} onToggle={() => onToggle(item.id)} />
-        <StatusCell item={item} />
-        <VerdictCell result={item.result} />
-        <RowActions
-          item={item}
-          isExpanded={isExpanded}
-          isBusy={isBusy}
-          onToggle={() => onToggle(item.id)}
-          onAnalyze={() => onAnalyze(item.id)}
-          onRemove={() => onRemove(item.id)}
-        />
+        <div className="col-span-2 min-w-0 lg:col-span-1">
+          <VideoCell item={item} onToggle={() => onToggle(item.id)} />
+        </div>
+        <div className="min-w-0">
+          <StatusCell item={item} />
+        </div>
+        <div className="min-w-0">
+          <VerdictCell result={item.result} />
+        </div>
+        <div className="col-span-2 lg:col-span-1">
+          <RowActions
+            item={item}
+            isExpanded={isExpanded}
+            isBusy={isBusy}
+            onToggle={() => onToggle(item.id)}
+            onAnalyze={() => onAnalyze(item.id)}
+            onRemove={() => onRemove(item.id)}
+          />
+        </div>
       </div>
       {isExpanded && <Inspector item={item} />}
     </div>

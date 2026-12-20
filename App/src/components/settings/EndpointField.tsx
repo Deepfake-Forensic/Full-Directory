@@ -41,9 +41,9 @@ export function EndpointField({
         placeholder="https://your-model-api.example.com/predict"
         spellCheck={false}
         aria-invalid={error !== null}
-        className={cn(INPUT_CLASS, 'font-mono text-xs', error && 'border-flagged')}
+        className={cn(INPUT_CLASS, 'font-mono text-meta', error && 'border-flagged')}
       />
-      {error && <p className="mt-1.5 text-xs text-flagged">{error}</p>}
+      {error && <p className="mt-1.5 text-meta text-flagged">{error}</p>}
 
       <Button size="sm" className="mt-3" disabled={isTesting || !value.trim()} onClick={onTest}>
         {isTesting && <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />}
@@ -54,7 +54,7 @@ export function EndpointField({
         <div
           role="status"
           className={cn(
-            'mt-3 flex items-start gap-2 rounded border px-3 py-2.5 text-xs leading-relaxed',
+            'mt-3 flex items-start gap-2 rounded border px-3 py-2.5 text-meta leading-relaxed',
             testResult.ok
               ? 'border-authentic/30 bg-authentic/5 text-authentic'
               : 'border-flagged/30 bg-flagged/5 text-flagged'

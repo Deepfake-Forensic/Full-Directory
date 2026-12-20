@@ -29,8 +29,12 @@ export function QueueFilters({
   ];
 
   return (
-    <div className="flex flex-wrap items-center justify-between gap-3 border-b border-rule px-5 py-2.5">
-      <div role="group" aria-label="Filter queue" className="flex flex-wrap items-center gap-1">
+    <div className="flex flex-wrap items-center justify-between gap-3 border-b border-rule px-5 py-3">
+      <div
+        role="group"
+        aria-label="Filter queue"
+        className="-mx-1 flex max-w-full items-center gap-0.5 overflow-x-auto rounded-lg bg-bench p-1 sm:mx-0 sm:inline-flex"
+      >
         {tabs.map((tab) => (
           <button
             key={tab.id}
@@ -38,18 +42,21 @@ export function QueueFilters({
             aria-pressed={filter === tab.id}
             onClick={() => onFilterChange(tab.id)}
             className={cn(
-              'cursor-pointer whitespace-nowrap rounded px-2.5 py-1 text-xs font-medium tabular-nums transition-colors',
-              filter === tab.id ? 'bg-ink text-panel' : 'text-ink-soft hover:bg-rule/50 hover:text-ink'
+              'cursor-pointer whitespace-nowrap rounded-md px-3 py-1.5 text-meta font-medium transition-colors',
+              filter === tab.id
+                ? 'bg-ink text-bench'
+                : 'text-ink-soft hover:bg-raised hover:text-ink'
             )}
           >
-            {tab.label} ({tab.count})
+            {tab.label}
+            <span className="ml-1.5 tabular-nums opacity-65">{tab.count}</span>
           </button>
         ))}
       </div>
 
-      <div className="relative">
+      <div className="relative w-full sm:w-auto">
         <Search
-          className="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-ink-faint"
+          className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-ink-faint"
           aria-hidden="true"
         />
         <input
@@ -58,7 +65,7 @@ export function QueueFilters({
           onChange={(event) => onQueryChange(event.target.value)}
           placeholder="Filter by filename"
           aria-label="Filter videos by filename"
-          className="h-8 w-48 rounded border border-rule-strong bg-panel pr-3 pl-8 text-xs placeholder:text-ink-faint focus:border-ink"
+          className="h-9 w-full rounded-lg border border-rule-strong bg-bench pr-3 pl-9 text-meta text-ink transition-colors placeholder:text-ink-faint hover:border-ink-faint focus:border-marker sm:w-60"
         />
       </div>
     </div>

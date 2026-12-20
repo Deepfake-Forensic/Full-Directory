@@ -6,7 +6,7 @@ export function LinkButton({ className, ...rest }: ButtonHTMLAttributes<HTMLButt
     <button
       type="button"
       className={cn(
-        'cursor-pointer underline decoration-rule-strong underline-offset-4 transition-colors hover:decoration-ink',
+        'cursor-pointer rounded-sm font-semibold text-marker underline decoration-marker/40 underline-offset-4 transition-colors hover:text-marker-hover hover:decoration-marker-hover',
         className
       )}
       {...rest}

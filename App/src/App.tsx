@@ -4,6 +4,7 @@ import { MODELS, type PredictionModel } from './config/defaults';
 import { ApiContract } from './components/ApiContract';
 import { AppendBar, Dropzone } from './components/Dropzone';
 import { Header } from './components/Header';
+import { ModelPicker } from './components/ModelPicker';
 import { Notice } from './components/Notice';
 import { QueuePanel } from './components/queue/QueuePanel';
 import { useAnalysis } from './hooks/useAnalysis';
@@ -55,33 +56,22 @@ export default function App() {
     <div id="top" className="min-h-screen">
       <Header onCheck={checkService} checking={checking} />
 
-      <main className="mx-auto max-w-4xl px-6">
-        <section className="pt-14 pb-14 sm:pt-20">
-          <div className="mb-10 max-w-2xl">
-            <h1 className="font-display text-4xl leading-[1.08] font-medium tracking-tight text-balance sm:text-5xl">
+      <main className="mx-auto max-w-5xl px-5 sm:px-8">
+        <section className="pt-12 pb-16 sm:pt-16">
+          <div className="mb-9 max-w-2xl">
+            <h1 className="font-display text-4xl leading-[1.1] font-semibold tracking-tight text-balance sm:text-5xl">
               Check any video for signs of manipulation.
             </h1>
-            <p className="mt-4 max-w-xl text-base leading-relaxed text-ink-soft">
+            <p className="mt-4 max-w-xl text-lg leading-relaxed text-ink-soft">
               Select one or more videos. Analyze the queue to see a classification and confidence score for each file.
             </p>
           </div>
 
           {notice && <Notice notice={notice} onDismiss={dismiss} />}
 
-          <label className="mb-4 flex flex-wrap items-center gap-3 text-sm font-medium">
-            Model
-            <select
-              value={model.route}
-              disabled={analysis.isRunning}
-              onChange={event => {
-                const selected = MODELS.find(option => option.route === event.target.value);
-                if (selected) setModel(selected);
-              }}
-              className="rounded border border-rule bg-panel px-3 py-2 text-ink"
-            >
-              {MODELS.map(option => <option key={option.route} value={option.route}>{option.label}</option>)}
-            </select>
-          </label>
+          <div className="mb-5">
+            <ModelPicker model={model} disabled={analysis.isRunning} onChange={setModel} />
+          </div>
 
           {queue.items.length === 0 ? (
             <Dropzone onFilesSelected={handleFilesSelected} />
@@ -106,7 +96,7 @@ export default function App() {
       </main>
 
       <footer className="border-t border-rule">
-        <div className="mx-auto max-w-4xl px-6 py-6 text-xs font-bold text-ink-soft">
+        <div className="mx-auto max-w-5xl px-5 py-8 text-meta font-semibold text-ink-soft sm:px-8">
           DeepTrace
         </div>
       </footer>

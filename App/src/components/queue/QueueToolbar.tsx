@@ -27,23 +27,34 @@ export function QueueToolbar({
   ].filter(Boolean);
 
   return (
-    <div className="flex flex-wrap items-center justify-between gap-4 border-b border-rule px-5 py-3.5">
-      <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-ink-soft tabular-nums">
+    <div className="sticky top-16 z-20 flex flex-wrap items-center justify-between gap-4 rounded-t-xl border-b border-rule bg-panel/95 px-5 py-4 backdrop-blur-md">
+      <p className="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-sm text-ink-soft tabular-nums">
         {summary.map((part, index) => (
-          <span key={part} className={index === 0 ? 'font-medium text-ink' : undefined}>
+          <span key={part} className={index === 0 ? 'text-base font-semibold text-ink' : undefined}>
             {part}
           </span>
         ))}
-        {counts.flagged > 0 && <span className="font-medium text-flagged">{counts.flagged} flagged</span>}
+        {counts.flagged > 0 && (
+          <span className="rounded-full bg-flagged/10 px-2.5 py-0.5 text-meta font-semibold text-flagged">
+            {counts.flagged} flagged
+          </span>
+        )}
       </p>
 
-      <div className="flex flex-wrap items-center gap-3">
+      <div className="flex w-full flex-wrap items-center gap-3 sm:w-auto">
         {isRunning ? (
-          <Button variant="danger" icon={Square} onClick={onStop}>
+          <Button variant="danger" size="lg" icon={Square} onClick={onStop} className="w-full sm:w-auto">
             Stop
           </Button>
         ) : (
-          <Button variant="primary" icon={Play} disabled={counts.runnable === 0} onClick={onAnalyze}>
+          <Button
+            variant="primary"
+            size="lg"
+            icon={Play}
+            disabled={counts.runnable === 0}
+            onClick={onAnalyze}
+            className="w-full sm:w-auto"
+          >
             {counts.runnable > 0
               ? `Analyze ${counts.runnable} ${counts.runnable === 1 ? 'video' : 'videos'}`
               : 'All analyzed'}

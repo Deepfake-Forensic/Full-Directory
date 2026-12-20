@@ -21,15 +21,15 @@ export function IconButton({
       aria-label={label}
       title={label}
       className={cn(
-        'flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded text-ink-soft transition-colors disabled:cursor-not-allowed disabled:opacity-40',
+        'flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-lg text-ink-soft transition-colors disabled:pointer-events-none disabled:opacity-35',
         tone === 'danger'
           ? 'hover:bg-flagged/10 hover:text-flagged'
-          : 'hover:bg-rule/50 hover:text-ink',
+          : 'hover:bg-raised hover:text-ink aria-expanded:bg-raised aria-expanded:text-ink',
         className
       )}
       {...rest}
     >
-      <Icon className="h-4 w-4" aria-hidden="true" />
+      <Icon className="h-[1.15rem] w-[1.15rem]" aria-hidden="true" />
     </button>
   );
 }

@@ -38,8 +38,8 @@ export function Dropzone({ onFilesSelected }: DropzoneProps) {
     <div
       {...containerProps}
       className={cn(
-        'rounded border bg-panel p-5 transition-colors sm:p-8',
-        isDragging ? 'border-ink' : 'border-rule'
+        'rounded-xl border-2 border-dashed p-6 transition-colors sm:p-9',
+        isDragging ? 'border-marker bg-marker/5' : 'border-rule-strong bg-panel'
       )}
     >
       <HiddenFileInput
@@ -50,14 +50,16 @@ export function Dropzone({ onFilesSelected }: DropzoneProps) {
 
       <FrameStrip scanning={isDragging} />
 
-      <div className="mt-8 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+      <div className="mt-9 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h2 className="font-display text-2xl font-medium tracking-tight">
+          <h2 className="font-display text-2xl font-semibold tracking-tight">
             {isDragging ? 'Release to add videos' : 'Drop videos to begin'}
           </h2>
-          <p className="mt-1.5 max-w-md text-sm leading-relaxed text-ink-soft">
-            MP4, WebM, MOV, MKV, AVI and OGG, up to 100 MiB per file. Previews and metadata are read in your browser
-            before anything is sent.
+          <p className="mt-2 max-w-md text-sm leading-relaxed text-ink-soft">
+            MP4, WebM, MOV, MKV, AVI and OGG, up to 100 MiB per file.
+          </p>
+          <p className="mt-1 max-w-md text-sm leading-relaxed text-ink-faint">
+            Previews and metadata are read in your browser before anything is sent.
           </p>
         </div>
         <Button variant="primary" size="lg" icon={Upload} onClick={openPicker}>
@@ -76,8 +78,8 @@ export function AppendBar({ onFilesSelected }: DropzoneProps) {
     <div
       {...containerProps}
       className={cn(
-        'flex flex-wrap items-center justify-between gap-4 rounded border border-dashed px-5 py-3 transition-colors',
-        isDragging ? 'border-ink bg-panel' : 'border-rule-strong'
+        'flex flex-wrap items-center justify-between gap-4 rounded-xl border-2 border-dashed px-5 py-3 transition-colors',
+        isDragging ? 'border-marker bg-marker/5' : 'border-rule-strong'
       )}
     >
       <HiddenFileInput inputRef={inputRef} label="Add more video files" onChange={onInputChange} />
