@@ -1,9 +1,9 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: Calibri, Carlito, "Segoe UI", sans-serif;
-  --font-display: var(--font-sans);
-  --font-mono: Consolas, ui-monospace, monospace;
+  --font-sans: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque", "IBM Plex Sans", "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", Consolas, ui-monospace, monospace;
 
   --text-meta: 0.8125rem;
   --text-meta--line-height: 1.25rem;
@@ -37,7 +37,7 @@
 }
 
 html {
-  font-size: 17px;
+  font-size: 16px;
   color-scheme: dark;
   accent-color: var(--color-marker);
   scroll-behavior: smooth;
@@ -58,6 +58,7 @@ h2,
 h3 {
   font-family: var(--font-display);
   font-weight: 700;
+  letter-spacing: -0.015em;
 }
 
 ::selection {
