@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { analyzeSingleVideo } from '@/lib/analyze';
+import type { PredictionModel } from '@/config/defaults';
 import { isAbortError } from '@/lib/transport';
 import type { DetectionResult, VideoQueueItem } from '@/types/detection';
 import type { PatchItems } from './useVideoQueue';
@@ -38,7 +39,7 @@ const cancelledPatch = (): Partial<VideoQueueItem> => ({
   finishedAt: Date.now(),
 });
 
-export function useAnalysis(patchItems: PatchItems) {
+export function useAnalysis(patchItems: PatchItems, model: PredictionModel) {
   const [isRunning, setIsRunning] = useState(false);
   const controllerRef = useRef<AbortController | null>(null);
 
@@ -58,7 +59,7 @@ export function useAnalysis(patchItems: PatchItems) {
 
           patchItems(scope, startedPatch());
           try {
-            const result = await analyzeSingleVideo(item, signal, (progress, status) =>
+            const result = await analyzeSingleVideo(item, model, signal, (progress, status) =>
               patchItems(scope, { progress, status })
             );
             patchItems(scope, completedPatch(result));
@@ -76,7 +77,7 @@ export function useAnalysis(patchItems: PatchItems) {
         patchItems(new Set(unstarted.map((item) => item.id)), cancelledPatch());
       }
     },
-    [patchItems]
+    [model, patchItems]
   );
 
   const run = useCallback(

@@ -6,6 +6,7 @@ const FILE_PREFIX = 'deeptrace-results';
 const CSV_COLUMNS = [
   'filename',
   'status',
+  'model',
   'verdict',
   'label',
   'confidence_percent',
@@ -67,6 +68,7 @@ export function exportResultsAsCsv(items: VideoQueueItem[]): void {
     [
       item.name,
       item.status,
+      item.result?.modelName,
       item.result?.verdict,
       item.result?.rawLabel,
       item.result?.confidencePercent,

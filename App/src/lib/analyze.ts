@@ -1,4 +1,4 @@
-import { PREDICTION_ENDPOINT, READY_ENDPOINT } from '@/config/defaults';
+import { predictionEndpoint, READY_ENDPOINT, type PredictionModel } from '@/config/defaults';
 import type { VideoQueueItem } from '@/types/detection';
 import { normalizeDetectionResponse } from './normalize';
 import { postMultipart, type ProgressHandler } from './transport';
@@ -11,9 +11,9 @@ export async function checkReadiness() {
   }
 }
 
-export async function analyzeSingleVideo(item: VideoQueueItem, signal: AbortSignal, onProgress: ProgressHandler) {
+export async function analyzeSingleVideo(item: VideoQueueItem, model: PredictionModel, signal: AbortSignal, onProgress: ProgressHandler) {
   const body = new FormData();
   body.append('video', item.file, item.name);
-  const payload = await postMultipart({ endpoint: PREDICTION_ENDPOINT, body, signal, onProgress });
-  return normalizeDetectionResponse(payload);
+  const payload = await postMultipart({ endpoint: predictionEndpoint(model), body, signal, onProgress });
+  return normalizeDetectionResponse(payload, model);
 }

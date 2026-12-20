@@ -1,5 +1,6 @@
 import { checkReadiness } from './lib/analyze';
 import { useState } from 'react';
+import { MODELS, type PredictionModel } from './config/defaults';
 import { ApiContract } from './components/ApiContract';
 import { AppendBar, Dropzone } from './components/Dropzone';
 import { Header } from './components/Header';
@@ -14,9 +15,10 @@ import type { VideoQueueItem } from './types/detection';
 
 export default function App() {
   const [checking, setChecking] = useState(false);
+  const [model, setModel] = useState<PredictionModel>(MODELS[0]);
   const { notice, show, dismiss } = useNotice();
   const queue = useVideoQueue();
-  const analysis = useAnalysis(queue.patchItems);
+  const analysis = useAnalysis(queue.patchItems, model);
 
   const handleFilesSelected = (files: File[]) => {
     const rejected = queue.addFiles(files);
@@ -65,6 +67,21 @@ export default function App() {
           </div>
 
           {notice && <Notice notice={notice} onDismiss={dismiss} />}
+
+          <label className="mb-4 flex flex-wrap items-center gap-3 text-sm font-medium">
+            Model
+            <select
+              value={model.route}
+              disabled={analysis.isRunning}
+              onChange={event => {
+                const selected = MODELS.find(option => option.route === event.target.value);
+                if (selected) setModel(selected);
+              }}
+              className="rounded border border-rule bg-panel px-3 py-2 text-ink"
+            >
+              {MODELS.map(option => <option key={option.route} value={option.route}>{option.label}</option>)}
+            </select>
+          </label>
 
           {queue.items.length === 0 ? (
             <Dropzone onFilesSelected={handleFilesSelected} />

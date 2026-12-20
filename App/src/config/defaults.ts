@@ -1,5 +1,17 @@
 const api = import.meta.env.PUBLIC_INFERENCE_BASE;
-export const PREDICTION_ENDPOINT = `${api}/predict`;
+// The Space and the local proxy both expose these model-specific routes.
+const modelBase = api === '/api' ? '' : api;
+export const MODELS = [
+  { label: 'Dual Head', route: 'final', responseModel: 'final', architecture: 'dual' },
+  { label: 'Dual Head (Baseline)', route: 'dual-appearance-motion', responseModel: 'Dual Appearance and Motion', architecture: 'dual' },
+  { label: 'Spatial Head (Baseline)', route: 'spatial-pooling', responseModel: 'Spatial Pooling', architecture: 'spatial' },
+  { label: 'GRU Head (Baseline)', route: 'ordered-gru', responseModel: 'Ordered GRU', architecture: 'gru' },
+] as const;
+export type PredictionModel = (typeof MODELS)[number];
+
+export function predictionEndpoint(model: PredictionModel) {
+  return `${modelBase}/api/predict/${model.route}`;
+}
 export const READY_ENDPOINT = `${api}/ready`;
 export const HEALTH_ENDPOINT = `${api}/health`;
 

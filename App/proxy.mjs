@@ -9,6 +9,10 @@ const routes = new Map([
   ['/api/health', ['GET', '/health']],
   ['/api/ready', ['GET', '/ready']],
 ]);
+for (const head of ['final', 'dual-appearance-motion', 'spatial-pooling', 'ordered-gru']) {
+  const path = `/api/predict/${head}`;
+  routes.set(path, ['POST', path]);
+}
 
 function fail(response, status, detail) {
   if (response.headersSent) return response.destroy();
